@@ -1,0 +1,136 @@
+#Create a list with integers. Separate the numbers into two separate lists, one containing only even numbers and the other only odd numbers.
+#Even and Odd Numbers
+
+numbers = [3, 8, 5, 12, 7, 4, 9] 
+evens = []
+odds = []
+
+for n in numbers:
+    if n % 2 == 0:
+        evens.append(n)
+    else:
+        odds.append(n)
+
+print("Even numbers:", evens)
+print("Odd numbers:", odds)
+
+
+
+#Create a program containing an unordered list of numbers. Obtain:
+#a. The maximum value in the list.
+#b. The minimum value in the list.
+#c. Another list with the same numbers but in order
+
+numbers = [7, 2, 9, 4, 1, 6]
+
+# a) Maximum value
+print("Maximum:", max(numbers))
+
+# b) Minimum value
+print("Minimum:", min(numbers))
+
+# c) Sorted list
+ordered = sorted(numbers)
+print("Ordered list:", ordered)
+
+
+#Create a program that reads the temperatures over several
+#days (minimum 7) and displays:
+#a. The average temperature
+#b. Which days are above or below the average
+
+temperatures = [22,23,30,67,5,26,40,12,16]
+
+# Calculate average
+average = sum(temperatures) / len(temperatures)
+
+# Show average
+print(average)
+
+# Show days above or below average
+for temp in temperatures:
+    if temp > average:
+        print (temp, "above avarage")
+    else:
+        print (temp, "below avarage")
+
+
+#Create a list with usernames. In your code: a. Check for duplicate names. b. Ask the user what username they want. i. If it isn't duplicated, add it to the list. ii. If the name already exists, ask the user again for another name.
+usernames = ["Anna", "Ben", "Cara", "David"]
+while True:
+    name = input("Enter a username: ")
+
+    if name in usernames:
+        print("That name already exists. Try another one.")
+    else:
+        usernames.append(name)
+        print("Username added!")
+        break
+
+print("Final list of usernames:", usernames)
+
+
+#####Prof realmente no entendí estos 2 últimos:
+
+#Create a program containing two lists: one with students and another with their averages. Write the code that performs the following actions: 
+#a. Calculates and displays the average of all students' grades
+#b. Calculates and displays the percentage of students who passed
+#c. Create a list containing the names of all students who failed.
+
+# Lists of students and their averages
+students = ["Alice", "Bob", "Charlie", "David", "Eva"]
+averages = [75, 60, 45, 80, 70]
+
+# a. Calculate and display the average of all students' grades
+overall_average = sum(averages) / len(averages)
+print("Average grade of all students:", overall_average)
+
+# b. Calculate and display the percentage of students who passed (assuming pass >= 60)
+passed_count = sum(1 for grade in averages if grade >= 60)
+passed_percentage = (passed_count / len(averages)) * 100
+print("Percentage of students who passed:", passed_percentage, "%")
+
+# c. Create a list of students who failed
+failed_students = [students[i] for i in range(len(students)) if averages[i] < 60]
+print("Students who failed:", failed_students)
+
+
+#Create a program containing a shopping list (str) and a list of “already purchased” items (bool). Your program must:
+#a. Display the items they have not yet purchased to the user.
+#b. Ask the user if they have already purchased the items in (a).
+#c. If so, update the list of already purchased items so they no longer appear.
+
+items= ["apple", "sauce", "bread", "garlic", "milk"]
+purchased= [False, False, False, False, False ]
+
+while True:
+    print("Items you still need to buy:")
+    for i in range(len(items)):
+        if not purchased[i]:
+            print(items[i])   
+
+    # If everything is purchased
+    if all(purchased):
+        print("You have bought everything!")
+        break
+
+    # Ask the user
+    item = input("Type the name of an item you bought (or 'exit' to quit): ")
+
+    if item.lower() == "exit":
+        break
+    else:
+        found = False
+        for i in range(len(items)):
+            if items[i].lower() == item.lower():
+                if not purchased[i]:
+                    purchased[i] = True
+                    print(items[i], "marked as purchased.")
+                else:
+                    print(items[i], "was already purchased.")
+                found = True
+                break
+
+        if not found:
+            print("That item is not on the list.")
+
